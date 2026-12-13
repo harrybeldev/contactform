@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="form.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-lighter-green: hsl(148, 38%, 91%);
+        --color-medium-green: hsl(169, 82%, 27%);
+        --color-medium-grey: hsl(186, 15%, 59%);
+        --color-darker-grey: hsl(187, 24%, 22%);
+        --font-karla: "Karla", "Sans-seriff";
+      }
+      span {
+        color: var(--color-medium-green);
+      }
+    </style>
+    <title>Contact Form</title>
+  </head>
+  <body
+    class="py-5 px-2.5 bg-lighter-green font-karla flex flex-col flex-col-reverse items-center"
+  >
+    <form
+      id="myForm"
+      class="max-w-2xl m-auto bg-white p-5 sm:p-8 rounded-2xl shadow-lg space-y-6"
+    >
+      <h1 class="text-3xl sm:text-2xl font-bold text-darker-grey">
+        Contact Us
+      </h1>
+
+      <!-- Name fields -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div class="flex flex-col gap-2">
+          <label
+            for="firstName"
+            class="text-sm font-medium text-darker-grey font-thin"
+          >
+            First Name <span>*</span>
+          </label>
+          <input
+            type="text"
+            id="firstName"
+            name="firstName"
+            placeholder="Enter your first name"
+            class="w-full outline-none border px-5 py-3 border-darker-grey rounded-lg focus:ring-2 focus:ring-medium-green focus:border-green-500 transition hover:border-medium-green"
+          />
+          <p id="firstNameError"></p>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label
+            for="lastName"
+            class="text-darker-grey font-thin text-sm font-medium"
+          >
+            Last Name <span>*</span>
+          </label>
+          <input
+            type="text"
+            id="lastName"
+            name="lastName"
+            placeholder="Enter your last name"
+            class="w-full px-4 py-3 border border-darker-grey rounded-lg outline-none focus:ring-2 focus:ring-medium-green focus:border-green-500 transition hover:border-medium-green"
+          />
+          <p id="lastNameError"></p>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="flex flex-col gap-2">
+        <label for="email" class="text-sm text-darker-grey font-thin">
+          Email Address <span>*</span>
+        </label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="example@email.com"
+          class="w-full px-4 py-3 border border-darker-grey rounded-lg outline-none focus:ring-2 focus:ring-medium-green focus:border-green-500 transition hover:border-medium-green"
+        />
+        <p id="emailError"></p>
+      </div>
+
+      <!-- Query Type -->
+      <div class="flex flex-col gap-3">
+        <label class="text-sm text-darker-grey font-thin">
+          Query Type <span>*</span>
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label
+            class="flex items-center gap-3 border border-darker-grey rounded-lg px-4 py-3 cursor-pointer transition hover:border-medium-green has-[:checked]:border-medium-green has-[:checked]:bg-lighter-green"
+          >
+            <input
+              type="radio"
+              name="queryType"
+              value="general"
+              class="accent-medium-green"
+            />
+            <span class="text-sm text-red-500 font-thin">General Enquiry</span>
+          </label>
+
+          <label
+            class="flex items-center gap-3 border border-darker-grey rounded-lg px-4 py-3 cursor-pointer transition hover:border-medium-green has-[:checked]:border-medium-green has-[:checked]:bg-lighter-green"
+          >
+            <input
+              type="radio"
+              name="queryType"
+              value="support"
+              class="accent-medium-green"
+            />
+            <span class="text-sm text-darker-grey font-thin"
+              >Support Request</span
+            >
+          </label>
+        </div>
+        <p id="queryError"></p>
+      </div>
+
+      <!-- Message -->
+      <div class="flex flex-col gap-2">
+        <label for="message" class="text-sm text-darker-grey font-thin">
+          Message <span>*</span>
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          rows="5"
+          placeholder="Write your message here..."
+          class="w-full px-4 py-3 border border-darker-grey rounded-lg outline-none focus:ring-2 focus:ring-medium-green focus:border-medium-green transition resize-none hover:border-medium-green"
+        ></textarea>
+        <p id="messageError"></p>
+      </div>
+
+      <!-- Consent -->
+      <div class="flex flex-col items-start gap-3">
+        <div>
+          <input
+            type="checkbox"
+            id="consent"
+            name="consent"
+            class="mt-1 accent-medium-green"
+          />
+          <label
+            for="consent"
+            class="text-sm text-darker-grey font-thin leading-relaxed sm:text-xs"
+          >
+            I consent to being contacted by the team.
+            <span>*</span>
+          </label>
+        </div>
+        <p id="consentError"></p>
+      </div>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        class="w-full bg-medium-green hover:bg-darker-grey cursor-pointer text-white font-semibold py-3.5 rounded-lg transition duration-200 focus:ring-4 focus:ring-green-200"
+      >
+        Submit
+      </button>
+
+      <div id="result" class="mt-6 w-full"></div>
+    </form>
+    <div
+      id="successMessage"
+      class="bg-darker-grey flex flex-col p-5 rounded-lg hidden"
+    >
+      <div class="flex justify-between w-[45%] mb-2">
+        <img src="./assets/images/icon-success-check.svg" alt="" />
+        <h2 class="text-1xl font-bold text-white">Message Sent!</h2>
+      </div>
+
+      <p class="text-white text-xs">
+        Thanks for completing the form. We'll be in touch soon!
+      </p>
+    </div>
+  </body>
+</html>
